@@ -61,7 +61,7 @@ it('approves with the approver name', function () {
 
     Livewire::test(EditImpactAssessment::class, ['record' => $dpia->getKey()])
         ->callAction('approve', ['approved_by' => 'Marie Tremblay (person in charge)'])
-        ->assertHasNoActionErrors();
+        ->assertHasNoFormErrors();
 
     expect($dpia->fresh())
         ->status->toBe(AssessmentStatus::Approved)
